@@ -39,13 +39,19 @@ async function about(a) { try { const r = await engine.rc('operations/about', { 
 const human = (e) => { const m = String((e && e.message) || e); if (/przerwano|canceled/.test(m)) return T('Przerwano'); if (/no such host|dial tcp|network is unreachable|i\/o timeout|TimeoutError|aborted due to timeout|connection refused/i.test(m)) return T('Brak połączenia'); if (/invalid_grant|token expired|oauth2|unauthori[sz]ed|\b401\b|password|username|LOGON_FAILURE|Object \(typically, node or user\) not found|unable to authenticate/i.test(m)) return T('Nie udało się połączyć. Sprawdź dane i spróbuj jeszcze raz.'); if (/insufficient.*(storage|space|quota)|quota ?exceeded|storageQuota|over quota|no space left|not enough space/i.test(m)) return T('Brak miejsca w miejscu docelowym.'); return m.replace(/\s+/g, ' ').slice(0, 180); };
 const label = (n, t) => { const taken = new Set(saved.map((x) => x.name.toLowerCase())); return P.free(String(n || '').trim().slice(0, 60) || t, taken, true); };
 const S = (v, n = 300) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+/* Dane programu w Google (aplikacja komputerowa) leżą na pakersoft.com, tak jak w innych programach Paker: można je wymienić bez nowego wydania. Czytane jako tekst, nic się nie uruchamia. */
+const KEYS = (t) => { const g = (k) => (new RegExp('\\b' + k + ":\\s*'([\\w.-]+)'").exec(t) || [])[1], k = { id: g('DRIVE_CLIENT_ID'), key: g('DRIVE_CLIENT_SECRET') }; return k.id && k.key ? k : null; };
+async function googleKey() {
+  const c = store.get('google', {}); try { const r = await net.fetch(process.env.PAKER_TEST_KEYS && TEST ? process.env.PAKER_TEST_KEYS : 'https://pakersoft.com/clouds/config.js', { cache: 'no-store', credentials: 'omit', signal: AbortSignal.timeout(15000) }), k = r.ok && KEYS(await r.text()); if (k) { Object.assign(c, k); store.save('google'); return k; } } catch { /* niżej ostatnie dobre dane */ }
+  return c.id && c.key ? { id: c.id, key: c.key } : null;
+}
 async function add(o) {
   if (!TYPES.includes(o.type)) return { error: 'typ' };
   const a = { id: 'k' + crypto.randomBytes(5).toString('hex'), type: o.type, name: label(o.name, o.title || o.type) };
   if (o.type === 'folder') { if (!path.isAbsolute(o.path || '') || !fs.existsSync(o.path)) return { error: T('Wybierz folder') }; a.path = path.normalize(o.path); saved.push(a); store.save('accounts'); send('state', state()); about(a); return { id: a.id }; }
   let p = {};
   if (OAUTH.includes(o.type)) {
-    const vars = {}; if (o.type === 'drive') { const id = S(o.clientId), sec = S(o.clientSecret); if (!id || !sec) return { error: T('Uzupełnij wszystkie pola.') }; vars.RCLONE_DRIVE_CLIENT_ID = id; vars.RCLONE_DRIVE_CLIENT_SECRET = sec; vars.RCLONE_DRIVE_SCOPE = 'drive'; p = { client_id: id, client_secret: sec, scope: 'drive' }; }
+    const vars = {}; if (o.type === 'drive') { const k = o.clientId ? { id: S(o.clientId), key: S(o.clientSecret) } : await googleKey(); if (!k) return { error: T('Brak połączenia') }; if (!k.id || !k.key) return { error: T('Uzupełnij wszystkie pola.') }; vars.RCLONE_DRIVE_CLIENT_ID = k.id; vars.RCLONE_DRIVE_CLIENT_SECRET = k.key; vars.RCLONE_DRIVE_SCOPE = 'drive'; p = { client_id: k.id, client_secret: k.key, scope: 'drive' }; }
     if (login) { login.stop(); await login.wait.catch(() => {}); } const l = login = engine.authorize(o.type, vars, (u) => { send('login', u); if (!TEST) shell.openExternal(u); });
     try { p.token = await l.wait; } catch (e) { return { error: human(e) }; } finally { if (login === l) login = null; } if (win) { win.show(); win.focus(); }
   } else if (o.type === 'crypt') {

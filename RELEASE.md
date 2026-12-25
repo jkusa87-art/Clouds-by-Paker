@@ -1,14 +1,11 @@
-Pierwsza wersja testowa.
+Logowanie do Dysku Google.
 
-- OneDrive, Dropbox, MEGA, pCloud, własny serwer lub NAS (WebDAV, Nextcloud, SMB, SFTP) i foldery na komputerze, po kilka kont naraz
-- Dysk Google i iCloud przez folder ich programu na komputerze (Dysk Google także z własnym kluczem Client ID)
-- kopiowanie i przenoszenie między chmurami; pliki o tej samej nazwie nie są nadpisywane
-- wspólne szukanie, wolne miejsce, duplikaty i największe pliki
-- kopia chmury na dysk, z odkładaniem starszych wersji
-- szyfrowany sejf
+- nowy przycisk „Zaloguj przez Google”; można podłączyć kilka kont
+- przy przenoszeniu z Dysku na inną chmurę dokumenty Google zostają na miejscu, bo poza Google zmieniłyby format
+- nadal działa folder programu Dysk Google i własny klucz Client ID
 
-Program łączy się z chmurami prosto z Twojego komputera. Najpierw wypróbuj go na mniej ważnych plikach.
+Google jeszcze nie sprawdził programu, dlatego przy logowaniu pokaże ostrzeżenie. Przejdź dalej tylko wtedy, gdy na stronie jest nazwa PakerSoft. Do czasu weryfikacji zaloguje się ograniczona liczba osób.
 
-First test version: OneDrive, Dropbox, MEGA, pCloud, own server or NAS and local folders; Google Drive and iCloud through the folder of their desktop programs. Copy and move between clouds without overwriting, search everywhere, duplicates, backup to disk, encrypted vault.
+Sign in to Google Drive (several accounts). Google has not reviewed the program yet, so it shows a warning; continue only if the page shows the name PakerSoft. Until verification the number of people who can sign in is limited.
 
 Uwagi / feedback: pakersoft@gmail.com
