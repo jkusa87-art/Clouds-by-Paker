@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+shots/
+desktop/engine/
+desktop/installer/uninstall-files.nsh
+desktop/installer/*.exe

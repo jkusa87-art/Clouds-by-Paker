@@ -1,0 +1,9 @@
+'use strict';
+const assert = require('node:assert/strict'), fs = require('fs'), path = require('path'), os = require('os'), P = require('../lib/paths'), I = require('../ui/i18n'), local = require('../lib/local');
+assert.deepEqual(I.broken, []); for (const [k, v] of Object.entries(I.D)) for (const x of v) assert.deepEqual((x.match(/\{\w\}/g) || []).sort(), (k.match(/\{\w\}/g) || []).sort(), k); // zmienne zostają w każdym języku
+const src = ['ui/app.js', 'main.js'].map((f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8')).join('\n'); for (const m of src.matchAll(/T\((?:\w+ \? )?'([^']+)'(?: : '([^']+)')?/g)) for (const k of [m[1], m[2]]) if (k) assert.ok(I.D[k], 'brak tłumaczenia: ' + k);
+assert.equal(P.join('a/', '/b', '', 'c.txt'), 'a/b/c.txt'); for (const n of ['', '..', 'a/b', 'a\\b', 'x:y', 'koniec.', 'a\u0000']) assert.equal(P.okName(n), false, n); assert.equal(P.okName('Zdjęcia 2026 (1).jpg'), true); assert.equal(P.okPath('a/../b'), false); assert.equal(P.okPath('a..b/c'), true);
+const t = new Set(['plik.txt', 'plik (2).txt', 'folder.d']); assert.equal(P.free('PLIK.txt', t), 'PLIK (3).txt'); assert.equal(P.free('folder.d', t, true), 'folder.d (2)'); assert.equal(P.free('nowy', t), 'nowy'); assert.equal(P.glob('a*[b]'), '*a\\*\\[b\\]*');
+const d = P.duplicates([{ name: 'A.jpg', size: 5 }, { name: 'a.jpg', size: 5 }, { name: 'a.jpg', size: 6 }, { name: 'p', size: 0 }, { name: 'p', size: 0 }, { name: 'duży', size: 90 }, { name: 'duży', size: 90 }]); assert.deepEqual(d.map((g) => [g[0].size, g.length]), [[90, 2], [5, 2]]);
+const h = fs.mkdtempSync(path.join(os.tmpdir(), 'dom-')); fs.mkdirSync(path.join(h, 'iCloudDrive')); fs.mkdirSync(path.join(h, 'OD')); assert.deepEqual(local(h, { OneDrive: path.join(h, 'OD'), OneDriveConsumer: path.join(h, 'OD') }, false).map((x) => x.title), ['iCloud Drive', 'OneDrive']);
+console.log('Testy jednostkowe: OK,', Object.keys(I.D).length, 'tekstów');

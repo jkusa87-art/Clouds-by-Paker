@@ -1,0 +1,67 @@
+{
+  "name": "clouds-by-paker",
+  "version": "0.9.0",
+  "description": "All Your Clouds by Paker — all your cloud drives in one window",
+  "main": "main.js",
+  "author": "PakerSoft (https://pakersoft.com)",
+  "license": "GPL-3.0",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --linux AppImage",
+    "dist:win": "electron-builder --win dir",
+    "engine": "node scripts/rclone.cjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "tar": "8.1.12",
+    "plist": "5.0.1",
+    "semver@>=7.0.0 <=7.8.5": "7.8.6",
+    "minimatch@>=7.0.0 <11.0.21": "11.0.21"
+  },
+  "build": {
+    "appId": "io.github.jkusa87art.clouds",
+    "productName": "Clouds by Paker",
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "ui/**/*",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "desktop": {
+        "entry": {
+          "Name": "All Your Clouds by Paker",
+          "Name[pl]": "Wszystkie Twoje Chmury by Paker"
+        }
+      },
+      "artifactName": "Clouds-Linux.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "extraResources": [
+      {
+        "from": "engine",
+        "to": "engine"
+      }
+    ]
+  }
+}
