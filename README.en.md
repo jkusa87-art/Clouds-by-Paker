@@ -8,6 +8,7 @@
   <a href="https://github.com/jkusa87-art/Clouds-by-Paker/releases"><img src="https://img.shields.io/github/downloads/jkusa87-art/Clouds-by-Paker/total?label=downloads&style=for-the-badge" alt="Downloads"></a>
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/license-GPL%20v3-green?style=for-the-badge" alt="GPL v3"></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux-blue?style=for-the-badge" alt="Windows | Linux">
+  <a href="https://pakersoft.com/pomoc/?app=clouds&lang=en"><img src="https://img.shields.io/badge/guide-how%20it%20works-7c3aed?style=for-the-badge" alt="Guide: how it works"></a>
   <a href="https://pakersoft.com/?app=clouds"><img src="https://img.shields.io/badge/website-pakersoft.com-c2410c?style=for-the-badge" alt="pakersoft.com"></a>
 </p>
 
@@ -29,6 +30,16 @@ Always the latest version. Free, no account needed.
 Windows may show a SmartScreen warning because the files have no paid digital signature. Checksums are in `SHA256SUMS.txt` next to the release.
 
 Install and update every program with one click in **[Paker App Manager](https://github.com/jkusa87-art/Paker-Menedzer)**.
+
+## 🎬 How it works
+
+Short animated step-by-step guides to watch or read: **[see them all](https://pakersoft.com/pomoc/?app=clouds&lang=en)**.
+
+- [Connect your clouds](https://pakersoft.com/pomoc/?app=clouds&lang=en&g=0)
+- [Find and copy files](https://pakersoft.com/pomoc/?app=clouds&lang=en&g=1)
+- [Free up space](https://pakersoft.com/pomoc/?app=clouds&lang=en&g=2)
+- [Back up a cloud to disk](https://pakersoft.com/pomoc/?app=clouds&lang=en&g=3)
+- [Encrypt files](https://pakersoft.com/pomoc/?app=clouds&lang=en&g=4)
 
 ## 💬 Feedback and ideas
 
