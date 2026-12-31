@@ -4,7 +4,7 @@ ManifestDPIAware true
 !define APPNAME "Clouds by Paker"
 !define EXE "Clouds by Paker.exe"
 !ifndef VERSION
-  !define VERSION "0.9.3"
+  !define VERSION "0.9.4"
 !endif
 !ifndef SRCDIR
   !define SRCDIR "dist\win-unpacked"
@@ -31,6 +31,7 @@ VIAddVersionKey "CompanyName" "PakerSoft"
 !include "LogicLib.nsh"
 !include "nsDialogs.nsh"
 !include "skroty.nsh"
+!include "wznowienie.nsh"
 
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
@@ -251,6 +252,7 @@ Section "Program" SecMain
   SectionIn RO
   SetShellVarContext all
   ; zamknij działającą wersję (aktualizacja)
+  !insertmacro PakerZapiszPrace "Clouds by Paker"
   nsExec::Exec 'taskkill /im "${EXE}" /f'
   nsExec::Exec 'taskkill /im "paker-rclone.exe" /f'
   Sleep 400

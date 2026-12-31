@@ -85,6 +85,11 @@ jobs:
           $p = Start-Process (Join-Path $dir 'Odinstaluj.exe') -ArgumentList '/S' -Wait -PassThru; Start-Sleep 6
           if ((Test-Path $exe) -or (Test-Path "$desk\Moje chmury.lnk") -or !(Test-Path "$desk\Obcy.lnk")) { throw "odinstalowanie" }
           if (Test-Path $dir) { Get-ChildItem $dir -Recurse | Select-Object -First 20; throw "zostały pliki" }; Write-Host "Odinstalowanie: OK"
+      - name: Aktualizacja otwartego programu
+        shell: pwsh
+        run: |
+          node desktop/test/wznowienie.cjs; if ($LASTEXITCODE) { throw 'zapis pracy' }
+          ./desktop/test/wznowienie.ps1 -Setup Clouds-Windows.exe -Exe "$env:ProgramFiles\Clouds by Paker\Clouds by Paker.exe"
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: Clouds-Windows.exe, if-no-files-found: error }
   publish:

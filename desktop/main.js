@@ -1,6 +1,7 @@
 'use strict';
 // Wszystkie Twoje Chmury by Paker – program na Windows i Linuksa (Electron). Łączy się z chmurami prosto z komputera użytkownika, przez silnik rclone.
 const { app, BrowserWindow, Menu, dialog, ipcMain, net, safeStorage, session, shell } = require('electron');
+const idle = require('./zajete.js'); // przed pierwszym ipcMain.handle
 const fs = require('fs'), os = require('os'), path = require('path'), crypto = require('crypto'), { pathToFileURL } = require('url');
 const I18N = require('./ui/i18n'), Engine = require('./lib/engine'), P = require('./lib/paths'), localClouds = require('./lib/local');
 if (['remote-debugging-port', 'remote-debugging-pipe', 'remote-debugging-address', 'remote-allow-origins', 'inspect', 'inspect-brk', 'load-extension', 'disable-web-security'].some((x) => app.commandLine.hasSwitch(x))) { console.error('Niedozwolony przełącznik'); process.exit(3); } // nikt nie przejmie kont przez port debugowania
@@ -149,7 +150,10 @@ else {
   const end = () => { store.flushAll(); if (login) login.stop(); if (engine) engine.stop(); }; app.on('will-quit', end); process.on('exit', end);
   app.whenReady().then(() => {
     lang = I18N.code(app.getLocale()); session.defaultSession.setPermissionRequestHandler((wc, p, cb) => cb(false)); session.defaultSession.setPermissionCheckHandler(() => false);
-    ready = boot(); ready.then(() => { for (const a of saved) about(a); push(); }, (e) => console.error('Silnik', e)); createWindow(); if (!process.env.PAKER_TEST_OFFLINE) { setTimeout(checkUpdate, 8000); setInterval(checkUpdate, 12 * 3600e3); }
+    ready = boot(); ready.then(() => { for (const a of saved) about(a); push(); }, (e) => console.error('Silnik', e)); createWindow();
+    const work = require('./praca.js')({ app, window: () => win, idle, may: () => !running() && !login && !asks.size, end }); work.restore(); // aktualizacja otwartego programu
+    require('./wznowienie.js')(app, work.save);
+    if (!process.env.PAKER_TEST_OFFLINE) { setTimeout(checkUpdate, 8000); setInterval(checkUpdate, 12 * 3600e3); }
   });
 }
 module.exports = { COMMANDS, state, tasks, window: () => win, ready: () => ready, engine: () => engine, saved };

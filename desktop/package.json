@@ -1,6 +1,6 @@
 {
   "name": "clouds-by-paker",
-  "version": "0.9.3",
+  "version": "0.9.4",
   "description": "All Your Clouds by Paker — all your cloud drives in one window",
   "main": "main.js",
   "author": "PakerSoft (https://pakersoft.com)",
@@ -26,6 +26,9 @@
     "productName": "Clouds by Paker",
     "files": [
       "main.js",
+      "wznowienie.js",
+      "zajete.js",
+      "praca.js",
       "preload.js",
       "lib/**/*",
       "ui/**/*",
