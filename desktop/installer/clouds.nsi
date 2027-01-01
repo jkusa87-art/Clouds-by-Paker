@@ -4,7 +4,7 @@ ManifestDPIAware true
 !define APPNAME "Clouds by Paker"
 !define EXE "Clouds by Paker.exe"
 !ifndef VERSION
-  !define VERSION "0.9.4"
+  !define VERSION "0.9.5"
 !endif
 !ifndef SRCDIR
   !define SRCDIR "dist\win-unpacked"

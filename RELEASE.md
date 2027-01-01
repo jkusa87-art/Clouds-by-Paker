@@ -1,5 +1,5 @@
-## Wszystkie Twoje Chmury by Paker 0.9.4
+## Wszystkie Twoje Chmury by Paker 0.9.5
 
-Aktualizacja przy otwartym programie: program sam się zamyka, a po aktualizacji wraca do tej samej chmury i folderu. W czasie kopiowania, logowania i wypełniania formularza odmawia.
+Program ma teraz te same kolory co strona PakerSoft.com, Menedżer Paker i Launcher: wspólne tło, karty i pomarańczowe wyróżnienie, w jasnym i ciemnym wyglądzie. Napisy są czytelniejsze.
 
-Updating while the program is open: the program closes by itself and comes back to the same cloud and folder. While copying, signing in or filling in a form it refuses.
+The program now uses the same colours as PakerSoft.com, Paker Manager and the Launcher: a shared background, cards and orange accent, in both the light and dark look. Text is easier to read.
